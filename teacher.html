@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard - PSC Learning Site</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Teacher Dashboard</h1>
+        <p>Create and manage your class.</p>
+    </header>
+    <main>
+        <section class="class-creation">
+            <h2>Create a New Class</h2>
+            <form id="class-form">
+                <label for="class-name">Class Name:</label>
+                <input type="text" id="class-name" placeholder="e.g., Year 3 PSC" required>
+
+                <label for="year-group">Select Year Group:</label>
+                <select id="year-group" required>
+                    <option value="">Choose a year group</option>
+                    <option value="Foundation">Foundation</option>
+                    <option value="Levels 1-2">Levels 1-2</option>
+                    <option value="Levels 3-4">Levels 3-4</option>
+                    <option value="Levels 5-6">Levels 5-6</option>
+                    <option value="Levels 7-8">Levels 7-8</option>
+                    <option value="Levels 9-10">Levels 9-10</option>
+                </select>
+
+                <h3>Add Students Manually</h3>
+                <div id="students-container">
+                    <div class="student-input">
+                        <input type="text" placeholder="First Name" class="first-name" required>
+                        <input type="text" placeholder="Last Name" class="last-name" required>
+                        <select class="year-level">
+                            <option value="Foundation">Foundation</option>
+                            <option value="Levels 1-2">Levels 1-2</option>
+                            <option value="Levels 3-4">Levels 3-4</option>
+                            <option value="Levels 5-6">Levels 5-6</option>
+                            <option value="Levels 7-8">Levels 7-8</option>
+                            <option value="Levels 9-10">Levels 9-10</option>
+                        </select>
+                    </div>
+                </div>
+                <button type="button" id="add-student">Add Another Student</button>
+                <button type="submit">Create Class</button>
+            </form>
+
+            <h3>Or Upload CSV File</h3>
+            <input type="file" id="csv-file" accept=".csv">
+            <p>CSV format: First Name,Last Name,Year Level (year level optional, defaults to class year)</p>
+            <button id="upload-csv">Upload CSV and Create Class</button>
+        </section>
+        <section class="class-list">
+            <h2>Your Classes</h2>
+            <div id="classes-display"></div>
+            <button id="reset-classes" style="position: fixed; bottom: 10px; left: 10px;">Reset All Classes</button>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PSC Learning Site</p>
+    </footer>
+    <script src="teacher.js"></script>
+</body>
+</html>
